@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agents & Automations training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE Beeckestijn Business School course page: friendly, clear, for non-technical students
+   IDEA the Beeckestijn slide template as a web page: light-blue panel with a big rounded corner on navy
+   PICTURE green circle with the blue looping line, beside each part's title
+   COLOUR light blue #9ee4fd, navy #133551, royal blue #3352d0, green #6bd480 for the full stop
+   TYPE Archivo 900 for titles (heavy grotesque like the template) + Inter
+   LAYOUT navy nav with the logo tag hanging from the top; hero band per part; white content column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c2338);--ink:light-dark(#133551,#eaf6fd);--mute:light-dark(#4b6275,#a9c2d4);--soft:light-dark(#133551,#eaf6fd);--line:light-dark(#d4e3ec,#24435e);--card:light-dark(#fff,#123049);--chrome:light-dark(#eef8fd,#163a57);--dot:transparent;--teal:light-dark(#3352d0,#8ea2ff);--tealbg:light-dark(#e3f6fe,#173d5c);--no:light-dark(#b4231a,#ff8a80);--nobg:light-dark(#fdf1f0,#2a1513);--btn:#3352d0;--btnink:#ffffff;--sky:#9ee4fd;--navy:#133551;--blue:#3352d0;--green:#6bd480}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Arial Black",Arial,sans-serif;font-weight:800;margin:0}
+h1 span,h2 span{color:var(--soft)}
+.mono{font-family:"Geist Mono",ui-monospace,Menlo,monospace}
+.bar{background:#0a0a0a;color:#f2f2f2;font:13px/1.3 "Geist Mono",ui-monospace,monospace;display:flex;justify-content:center;align-items:center;gap:10px;padding:8px 16px;text-align:center;flex-wrap:wrap}
+.pill{background:#fff;color:#0a0a0a;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:500}
+.navwrap{position:sticky;top:0;z-index:10;background:var(--navy)}
+nav{display:flex;align-items:center;gap:16px;max-width:1100px;margin:0 auto;padding:0 max(5vw,16px);min-height:64px;position:relative}
+.brand{display:block;align-self:flex-start;width:118px;flex:none;margin-bottom:-26px;line-height:0}.brand img{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+
+.tabs{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
+.tabs a{flex:none;display:flex;align-items:center;gap:8px;min-height:64px;padding:0 14px;color:#c9e9f7;text-decoration:none;font-size:16px;font-weight:500;border-bottom:4px solid transparent}
+.tabs a svg{color:var(--green)}
+.tabs a:hover{color:#fff}
+.tabs a[aria-selected=true]{color:#fff;border-bottom-color:var(--sky)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+main{max-width:920px;margin:0 auto;padding:0 max(5vw,16px) 80px}
+section[hidden]{display:none}
+.dots{background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:9px 9px}
+.top{padding:clamp(36px,6vw,72px) 0 8px}
+.top h1{font-size:clamp(38px,6vw,64px);line-height:1.02;letter-spacing:-.05em;text-wrap:balance;max-width:15ch}
+.top h2{font-size:clamp(34px,5vw,50px);line-height:1.04;letter-spacing:-.045em;text-wrap:balance}
+.intro{font-size:18px;color:var(--mute);max-width:58ch;margin:18px 0 0}
+.kicker{font:500 13px "Geist Mono",ui-monospace,monospace;letter-spacing:.04em;color:var(--mute);text-transform:uppercase;margin:0 0 12px}
+h3{font-size:26px;letter-spacing:-.015em;font-weight:800;margin:52px 0 14px;color:var(--ink)}
+h3 small{display:block;font:15px/1.5 Inter,system-ui,sans-serif;letter-spacing:0;color:var(--mute);margin-top:6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.concept{padding:22px}
+.concept .ic{width:40px;height:40px;border-radius:10px;background:var(--tealbg);color:var(--teal);display:grid;place-items:center;margin-bottom:14px}
+.concept b{font-size:19px;font-weight:600;display:block}
+.concept .like{color:var(--teal);font-weight:500;margin:2px 0 10px}
+.concept p{margin:0;color:var(--mute)}
+.concept .ex{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:15px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}
+.list svg{color:var(--teal);margin-top:3px}
+.list b{font-weight:600}
+.list span{color:var(--mute)}
+.list span b{color:var(--ink)}
+.toc a{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.toc a:last-child{border-bottom:0}
+.toc a:hover{background:var(--chrome)}
+.toc svg{color:var(--teal)}
+.toc small{display:block;color:var(--mute);font-size:14px}
+.toc .go{color:var(--mute)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 12px "Geist Mono",ui-monospace,monospace;letter-spacing:.03em;text-transform:uppercase;color:var(--mute);background:var(--chrome)}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th.n{text-align:right}
+td.c{text-align:center}
+.yes,.nope{display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:14px;white-space:nowrap;border-radius:999px;padding:3px 10px}
+.yes{color:var(--teal);background:var(--tealbg)}
+.nope{color:var(--no);background:var(--nobg)}
+.empty{color:var(--no);font-weight:500}
+.case{overflow:hidden}
+.story{padding:24px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;border-bottom:1px solid var(--line)}
+.story p{margin:0 0 12px}
+.story p:last-child{margin:0}
+.goal{background:var(--tealbg);border-radius:10px;padding:18px}
+.goal b{display:block;font:500 12px "Geist Mono",ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.flow div{padding:18px 20px;border-right:1px solid var(--line);position:relative}
+.flow div:last-child{border-right:0}
+.flow .k{font:500 12px "Geist Mono",ui-monospace,monospace;color:var(--teal)}
+.flow b{display:block;font-weight:600;margin:4px 0 2px}
+.flow span{color:var(--mute);font-size:14px;display:block}
+.cases{padding:20px 24px 24px}
+.cases h4{font:500 12px "Geist Mono",ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+.use{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.f{border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px}
+.f svg{color:var(--teal);margin-top:2px}
+.f.off{background:var(--chrome);border-style:dashed}
+.f.off svg{color:var(--mute)}
+.f strong{font:500 14px "Geist Mono",ui-monospace,monospace;overflow-wrap:anywhere;display:block}
+.f p{margin:6px 0 8px;font-size:14px;color:var(--mute)}
+.f a{color:var(--ink);font-weight:500;font-size:14px}
+.get{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px}
+.get .f{background:var(--bg)}
+.tip{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;margin:16px 0 0;padding:14px 16px;border-radius:10px;background:var(--chrome);font-size:15px;color:var(--mute)}
+.tip svg{color:var(--teal);margin-top:2px}
+.tip b{color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 20px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card.is-done{opacity:.55}
+.chrome{display:flex;align-items:center;gap:7px;padding:8px 12px;background:var(--chrome);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.chrome i{width:11px;height:11px;border-radius:50%;background:var(--sky)}.chrome i:nth-child(2){background:var(--green)}.chrome i:nth-child(3){background:var(--blue)}
+.fn{flex:1 1 10em;margin-left:8px;font:12.5px "Geist Mono",ui-monospace,monospace;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 10px;overflow-wrap:anywhere}
+.done{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--mute);cursor:pointer;min-height:36px;padding:0 4px}
+.done input{width:18px;height:18px;accent-color:var(--teal)}
+.cbody{padding:20px 22px 18px}
+.chead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.chead h4{font-family:Archivo,Arial,sans-serif;font-size:21px;font-weight:800;margin:0;flex:1 1 10em;color:var(--ink)}
+.badge{font:700 11px "Geist Mono",ui-monospace,monospace;color:var(--navy);background:var(--green);border:0;border-radius:4px;padding:2px 6px;letter-spacing:.04em}
+.why{color:var(--mute);margin:6px 0 14px;font-size:15px}
+.attach{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 14px}
+.prompt{margin:0;padding:16px 18px;background:var(--bg);border:1px solid var(--line);border-radius:8px;white-space:pre-wrap;font:15.5px/1.65 Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.copy{display:flex;justify-content:flex-end;margin-top:14px}
+button{display:inline-flex;align-items:center;gap:8px;font:500 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--btn);color:var(--btnink);cursor:pointer}
+button:hover{opacity:.88}
+button.ok{background:var(--green);color:#133551}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 20px;margin:28px 0 0}
+summary{cursor:pointer;font-weight:500;min-height:56px;display:flex;align-items:center;gap:10px}
+summary svg{color:var(--teal)}
+details .list{margin:0 -20px}
+details .list li{border-top:1px solid var(--line);border-bottom:0}
+.qs li{font-size:17px;color:var(--ink)}
+.qs .mono{color:var(--teal);font-size:13px;padding-top:4px}
+.rule{margin-top:24px;padding:16px 20px;border-left:2px solid var(--teal);color:var(--mute)}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border-radius:12px;background:linear-gradient(#2a2a2a,#0a0a0a);color:#fbfbfb;text-decoration:none;font-weight:500;margin-top:24px}
+.next{margin-top:36px;display:flex;justify-content:flex-end}
+.next a{color:var(--ink);font-weight:500;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.short{display:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);background:var(--navy);margin:0 calc(50% - 50vw);min-height:360px}
+.hero .lp{background:var(--sky);border-bottom-right-radius:clamp(90px,14vw,220px);padding:clamp(56px,8vw,96px) clamp(24px,5vw,56px) clamp(40px,6vw,64px) max(calc(50vw - 460px + 16px),16px);color:#133551}
+.hero .kicker{color:#133551;opacity:.75}
+.hero h2{font-family:Archivo,"Arial Black",Arial,sans-serif;font-weight:900;font-size:clamp(34px,5vw,54px);line-height:1.02;letter-spacing:-.02em;color:var(--blue);text-wrap:balance}
+.hero h2 i{font-style:normal;color:var(--green)}
+.hero .intro{color:#133551;font-size:18px;max-width:52ch}
+.hero .art{position:relative;overflow:hidden;min-height:220px}
+.hero .art svg{position:absolute;inset:0;width:100%;height:100%}
+main>section>.hero:first-child{margin-bottom:8px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero .art{min-height:180px}.hero .lp{border-bottom-right-radius:90px}}
+.plain{padding:22px 24px;font-size:17px;border-left:6px solid var(--green)}
+.plain p{margin:0 0 12px}
+.plain p:last-child{margin:0}
+.dl{margin:28px 0 0;overflow:hidden}
+.dlhead{padding:16px 20px;border-bottom:1px solid var(--line);background:var(--sky);color:#133551}
+.dlhead .k{display:block;font-size:12px;color:#133551;opacity:.7;letter-spacing:.04em}
+.dlhead b{font-weight:600}
+.dlrow{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dlrow:last-child{border-bottom:0}
+.dlrow svg{color:var(--teal)}
+.dlrow.off{background:var(--chrome)}
+.dlrow.off svg{color:var(--no)}
+.dlrow strong{font:500 14px "Geist Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.dlrow p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.dlbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.dlb,.dlv{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:10px;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap}
+.dlb{background:var(--blue);color:#fff}
+.dlv{border:1px solid var(--line);color:var(--ink)}
+.how{padding:18px 22px;margin-bottom:20px}
+.how ol{margin:8px 0 0;padding-left:22px}
+.how li{margin:4px 0}
+.todo{margin:0 0 12px;padding:10px 14px;border-radius:8px;background:var(--tealbg);font-size:15px}
+@media(max-width:600px){.dlrow{grid-template-columns:24px minmax(0,1fr)}.dlbtns{grid-column:1/-1;justify-content:flex-start}}
+@media(max-width:820px){.brand{display:block;align-self:flex-start;width:118px;flex:none;margin-bottom:-26px;line-height:0}.brand img{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}.story{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow div:nth-child(2){border-right:0}.flow div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:600px){.tabs a{padding:0 9px;font-size:14px}.tabs a .lbl{display:none}.short{display:inline}.duo,.use{grid-template-columns:minmax(0,1fr)}.cbody,.story,.cases{padding:16px}th,td{padding:9px 8px;font-size:13px}.flow{grid-template-columns:minmax(0,1fr)}.flow div{border-right:0;border-bottom:1px solid var(--line)}.flow div:last-child{border-bottom:0}}
+@media(prefers-reduced-motion:no-preference){.card{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17v4M17 19h4"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+<symbol id="i-sheet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21 11-8.5 8.5a5 5 0 0 1-7-7L14 4a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4L15.5 7"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+</svg>
+
+
+<div class="navwrap"><nav aria-label="Onderdelen">
+<span class="brand"><img src="data:image/png;base64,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" alt="Beeckestijn Business School"></span>
+<div class="tabs" role="tablist">
+<a href="#automation" data-tab="automation" role="tab"><svg width="16" height="16"><use href="#i-zap"/></svg><span class="lbl">Deel 1 · Automation</span><span class="short">Deel 1</span></a>
+<a href="#agent" data-tab="agent" role="tab"><svg width="16" height="16"><use href="#i-spark"/></svg><span class="lbl">Deel 2 · Agent</span><span class="short">Deel 2</span></a>
+</div>
+</nav></div>
+
+<main>
+<!-- DEEL 1 -->
+<section id="automation" role="tabpanel">
+<div class="hero"><div class="lp"><p class="kicker">Deel 1 · Automation</p><h2>Automation<i>.</i></h2><p class="intro">Een <b>automation</b> werkt als een recept: je geeft vaste stappen en de AI volgt ze precies, elke keer op dezelfde manier. Je hoeft niet te kunnen programmeren. Je kopieert de prompts hieronder en plakt ze in je AI-tool.</p></div><div class="art" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><circle cx="230" cy="200" r="130" fill="#6bd480"/><path d="M250 -20 C 250 60, 330 120, 300 190 C 280 240, 200 230, 200 185 C 200 140, 270 150, 270 200 C 270 270, 120 290, 60 420" fill="none" stroke="#3352d0" stroke-width="30" stroke-linecap="round"/></svg></div></div>
+
+<div class="box dl"><div class="dlhead"><span class="k mono">VOORBEREIDING</span><b>Download eerst deze bestanden en sla ze op je laptop op</b></div>
+<div class="dlrow"><svg width="22" height="22"><use href="#i-sheet"/></svg><div><strong>Oefenbestand_voorraad_v2.xlsx</strong><p>De voorraadlijst van het kantoor (Excel).</p></div><div class="dlbtns"><a class="dlb" href="https://drive.google.com/uc?export=download&amp;id=1uq1Z9-ZVn7evfNzr18_2Jjnc4bFjqT68" target="_blank" rel="noopener">Download</a><a class="dlv" href="https://drive.google.com/file/d/1uq1Z9-ZVn7evfNzr18_2Jjnc4bFjqT68/view" target="_blank" rel="noopener">Bekijk in Drive</a></div></div>
+<div class="dlrow"><svg width="22" height="22"><use href="#i-file"/></svg><div><strong>Bestelbon_sjabloon_v2.txt</strong><p>De lege bestelbon die de automation invult.</p></div><div class="dlbtns"><a class="dlb" href="https://drive.google.com/uc?export=download&amp;id=1eQSScqF49B924bzbAuHF48aeIMESTxnF" target="_blank" rel="noopener">Download</a><a class="dlv" href="https://drive.google.com/file/d/1eQSScqF49B924bzbAuHF48aeIMESTxnF/view" target="_blank" rel="noopener">Bekijk in Drive</a></div></div>
+</div>
+<h3>De situatie</h3>
+<div class="box plain">
+<p>Je werkt op een klein kantoor. Elke vrijdagmiddag loop je de voorraadkast langs om te kijken wat bijna op is, en dat schrijf je op een bestelbon. Dat is elke week precies hetzelfde werk.</p>
+<p><b>Dit willen we:</b> een automation die dit elke vrijdag om 17.00 uur voor je doet. Hij kijkt in de voorraadlijst wat onder het minimum zit, rekent uit hoeveel er bij moet en vult de bestelbon in.</p>
+<p><b>Dit krijg je terug:</b> een ingevulde bestelbon als Word-bestand.</p>
+</div>
+
+<h3>De prompts, stap voor stap</h3>
+<div class="box how"><b>Zo werk je</b><ol>
+<li>Open <b>Claude</b>, <b>ChatGPT</b>, <b>Copilot</b> of <b>Gemini</b> en begin een nieuw gesprek.</li>
+<li>Klik bij stap 1 op <b>Kopieer prompt</b>, plak hem in het tekstvak (Ctrl+V of Cmd+V) en verstuur.</li>
+<li>Wacht op het antwoord. Ga dan door naar de volgende stap.</li>
+<li>Bij de laatste stap voeg je eerst het bestand toe met het <b>paperclip- of plusje-icoon</b> naast het tekstvak.</li>
+</ol></div>
+<div id="cards-automation"></div>
+<details>
+<summary><svg width="18" height="18"><use href="#i-check"/></svg>Klopt mijn resultaat? Klik om te controleren</summary>
+<ul class="list">
+<li><svg width="18" height="18"><use href="#i-check"/></svg><span><b>4 artikelsoorten, 58 stuks in totaal.</b> Dat moet op de bestelbon staan.</span></li>
+<li><svg width="18" height="18"><use href="#i-check"/></svg><span><b>Geen printpapier.</b> Er zijn er 10 en het minimum is 10. Dat is niet lager, dus niet bestellen.</span></li>
+<li><svg width="18" height="18"><use href="#i-check"/></svg><span><b>Koffiebekers onder "Meldingen".</b> Het minimum ontbreekt, dus de AI moet dit melden en overslaan.</span></li>
+<li><svg width="18" height="18"><use href="#i-check"/></svg><span><b>Een Word-bestand</b> met de naam Bestelbon_ en de datum.</span></li>
+</ul>
+</details>
+<div class="next"><a href="#agent">Naar deel 2 <span aria-hidden="true">→</span></a></div>
+</section>
+
+<!-- DEEL 2 -->
+<section id="agent" role="tabpanel" hidden>
+<div class="hero"><div class="lp"><p class="kicker">Deel 2 · Agent</p><h2>Agents<i>.</i></h2><p class="intro">Een <b>agent</b> werkt als een collega: je geeft een doel en spelregels, en de AI bedenkt zelf de aanpak, maakt keuzes en legt uit waarom.</p></div><div class="art" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><circle cx="230" cy="200" r="130" fill="#6bd480"/><path d="M250 -20 C 250 60, 330 120, 300 190 C 280 240, 200 230, 200 185 C 200 140, 270 150, 270 200 C 270 270, 120 290, 60 420" fill="none" stroke="#3352d0" stroke-width="30" stroke-linecap="round"/></svg></div></div>
+
+<div class="box dl"><div class="dlhead"><span class="k mono">VOORBEREIDING</span><b>Je hebt alleen het oefenbestand voorraad nodig</b></div>
+<div class="dlrow"><svg width="22" height="22"><use href="#i-sheet"/></svg><div><strong>Oefenbestand_voorraad_v2.xlsx</strong><p>Dezelfde voorraadlijst als in deel 1. Heb je hem al gedownload? Dan kun je die gebruiken.</p></div><div class="dlbtns"><a class="dlb" href="https://drive.google.com/uc?export=download&amp;id=1uq1Z9-ZVn7evfNzr18_2Jjnc4bFjqT68" target="_blank" rel="noopener">Download</a><a class="dlv" href="https://drive.google.com/file/d/1uq1Z9-ZVn7evfNzr18_2Jjnc4bFjqT68/view" target="_blank" rel="noopener">Bekijk in Drive</a></div></div>
+<div class="dlrow off"><svg width="22" height="22"><use href="#i-x"/></svg><div><strong>Bestelbon_sjabloon_v2.txt</strong><p>Niet nodig in deel 2.</p></div></div>
+</div>
+<h3>De situatie</h3>
+<div class="box plain">
+<p>Hetzelfde kantoor, dezelfde voorraadkast. Maar nu is er een weekbudget van € 250, en alles aanvullen wat op is kost meer dan dat. Er moet dus gekozen worden.</p>
+<p><b>Dit willen we:</b> een agent die als digitale collega zelf afweegt wat het belangrijkst is, binnen het budget blijft en uitlegt waarom hij die keuzes maakt.</p>
+<p><b>Dit krijg je terug:</b> een bestellijst in Excel en een korte uitleg in Word.</p>
+</div>
+
+<h3>De prompts, stap voor stap</h3>
+<div class="box how"><b>Zo werk je</b><ol>
+<li>Open <b>Claude</b>, <b>ChatGPT</b>, <b>Copilot</b> of <b>Gemini</b> en begin een <b>nieuw</b> gesprek, zodat de AI deel 1 vergeet.</li>
+<li>Klik bij stap 1 op <b>Kopieer prompt</b>, plak hem in het tekstvak (Ctrl+V of Cmd+V) en verstuur.</li>
+<li>Wacht op het antwoord. Ga dan door naar de volgende stap.</li>
+<li>Bij de laatste stap voeg je eerst het bestand toe met het <b>paperclip- of plusje-icoon</b> naast het tekstvak.</li>
+</ol></div>
+<div id="cards-agent"></div>
+<details>
+<summary><svg width="18" height="18"><use href="#i-check"/></svg>Klopt mijn resultaat? Klik om te controleren</summary>
+<ul class="list">
+<li><svg width="18" height="18"><use href="#i-check"/></svg><span><b>Maximaal € 250.</b> Het totaalbedrag op de bestellijst blijft binnen het budget.</span></li>
+<li><svg width="18" height="18"><use href="#i-check"/></svg><span><b>Keuzes uitgelegd.</b> De samenvatting zegt wat de agent koos en waarom. Iedereen kan iets anders hebben.</span></li>
+<li><svg width="18" height="18"><use href="#i-check"/></svg><span><b>Koffiebekers gemeld</b> en overgeslagen.</span></li>
+<li><svg width="18" height="18"><use href="#i-check"/></svg><span><b>Twee bestanden:</b> een Excel met de tabbladen "Bestellijst" en "Na ontvangst", en een Word-samenvatting.</span></li>
+</ul>
+</details>
+<div class="next"><a href="#automation">Terug naar deel 1 <span aria-hidden="true">↑</span></a></div>
+</section>
+
+</main>
+
+<script>
+{
+const STOCK=[["ART-001","Notitieboeken",4,10,25,3.5],["ART-002","Pennen",30,15,50,0.8],["ART-003","Whiteboardmarkers",2,5,15,2.25],["ART-004","Printpapier (pakken)",10,10,30,5],["ART-005","Plakband (rollen)",0,5,20,1.5],["ART-006","Koffiebekers (karton)",40,null,200,0.1],["ART-007","Tonercartridge printer",0,2,4,45]];
+const eur=v=>"€ "+v.toFixed(2).replace(".",",");
+const cell=v=>v===null?'<td class="n empty">leeg</td>':`<td class="n">${v}</td>`;
+const tbl=(id,price)=>{document.getElementById(id).innerHTML=`<thead><tr><th>Code</th><th>Artikel</th><th class="n">Nu</th><th class="n">Minimum</th><th class="n">Gewenst</th>${price?'<th class="n">Prijs</th>':''}</tr></thead><tbody>`+STOCK.map(r=>`<tr><td class="mono" style="font-size:13px;white-space:nowrap">${r[0]}</td><td>${r[1]}</td>${cell(r[2])}${cell(r[3])}${cell(r[4])}${price?`<td class="n">${eur(r[5])}</td>`:''}</tr>`).join("")+"</tbody>"};
+
+
+const P={
+automation:[
+["Het doel","Je vertelt de AI eerst wat je gaat bouwen. Nog zonder details.","",
+"We gaan een automation maken die elke vrijdag om 17.00 uur de voorraad controleert en tekorten berekent. Daarna vult hij een bestelbonsjabloon in en zet hij het document klaar, zodat we maandag direct weten wat er besteld moet worden. In de volgende berichten geef ik je de stappen en het gewenste resultaat."],
+["De stappen","Je legt de vaste stappen vast. Die gaan elke keer precies hetzelfde.","",
+"Je bent onze digitale voorraadbeheerder en voert elke vrijdag om 17.00 uur zelfstandig deze stappen uit:\n\n1. Lees het Excelbestand en controleer of elke regel compleet en geldig is. Een regel met een ontbrekend of ongeldig getal sla je over en noteer je als melding.\n2. Selecteer alleen artikelen waarvan de huidige voorraad lager is dan de minimumvoorraad. Is de voorraad gelijk aan of hoger dan het minimum, dan bestel je niets.\n3. Bereken per artikel de bestelhoeveelheid: gewenste voorraad min huidige voorraad.\n4. Vul het bestelbonsjabloon in en vervang alle placeholders.\n5. Sla het resultaat op en geef een korte terugmelding met het bestand en eventuele meldingen.\n\nLaat de oorspronkelijke bestanden ongewijzigd en plaats nooit een echte bestelling. Zijn er geen tekorten, maak dan geen bestelbon en meld alleen \"Geen bestelling nodig\"."],
+["Het resultaat","Je beschrijft precies hoe de ingevulde bestelbon eruit moet zien.","",
+"Vul de placeholders zo in:\n\n- {{datum}}: de controledatum, bijvoorbeeld 6 november 2026\n- {{bestelregels}}: een tabel met de kolommen Artikelcode, Artikel en Te bestellen\n- {{aantal_artikelsoorten}}: het aantal artikelen op de bestelbon\n- {{totaal_aantal}}: het totaal aantal te bestellen eenheden\n- {{meldingen}}: overgeslagen regels met de reden, of \"Geen meldingen\"\n\nSla de bestelbon op als Word-bestand met de naam Bestelbon_JJJJ-MM-DD.docx."],
+["Testen","Nu laat je de automation één keer draaien. Stuur deze prompt mét de twee bestanden als bijlage.","Oefenbestand_voorraad_v2.xlsx|Bestelbon_sjabloon_v2.txt",
+"Voer de voorraadcontrole nu één keer uit met het bijgevoegde Excelbestand en bestelbonsjabloon, en zet de bestelbon klaar als Word-bestand."]
+],
+agent:[
+["Het doel","Je vertelt wat de agent gaat doen, en dat er een budget is.","",
+"We gaan een agent maken die als digitale voorraadcollega elke vrijdag zelfstandig de voorraad controleert, een bestellijst maakt binnen ons budget en de ontvangst van de bestelling simuleert. Zo weten we maandag precies wat er besteld moet worden. In de volgende berichten vertel ik je wie je bent, welke regels gelden en wat je oplevert."],
+["Rol en regels","Je geeft de agent een rol en spelregels, maar laat ruimte om zelf te kiezen.","",
+"Je bent de voorraadbeheerder van ons kantoor. Je gebruikt het aangeleverde Excelbestand als informatiebron en houdt je aan deze regels:\n\n- Je vult alleen aan als de huidige voorraad lager is dan het minimum.\n- Het normale bestelaantal is gewenste voorraad min huidige voorraad.\n- Is de voorraad gelijk aan of hoger dan het minimum, dan bestel je niets.\n- Ontbreken er gegevens of zijn ze ongeldig, dan meld je dat en sla je het artikel over.\n- Het weekbudget is € 250. Past de volledige bestelling niet binnen het budget, dan bepaal je zelf wat voorrang krijgt en hoeveel je bestelt. Artikelen die op 0 staan, of waar het kantoor zonder niet kan werken, gaan voor.\n- Je controleert het Excelbestand elke vrijdag om 17.00 uur."],
+["Het resultaat","Je vraagt om twee bestanden, inclusief uitleg van de keuzes.","",
+"Je levert twee bestanden op:\n\n1. Eén nieuw Excelbestand, Bestellijst_JJJJ-MM-DD.xlsx, met twee tabbladen: \"Bestellijst\" (artikel, aantal, prijs per stuk, regeltotaal en totaalbedrag) en \"Na ontvangst\" (de voorraad als de bestelling volledig is geleverd).\n2. Eén Word-bestand, Samenvatting_JJJJ-MM-DD.docx, met een korte uitleg in gewone taal: wat je hebt gedaan, welke keuzes je hebt gemaakt om binnen het budget te blijven en waarom, en welke artikelen je hebt overgeslagen of uitgesteld."],
+["Testen","Nu laat je de agent één keer werken. Stuur deze prompt mét de Excel als bijlage. Het sjabloon heb je niet nodig.","Oefenbestand_voorraad_v2.xlsx",
+"Voer nu een proefcontrole uit op het aangeleverde voorraadbestand en maak de bestellijst en de samenvatting."]
+]};
+const FN={automation:["automation/1-doel.txt","automation/2-stappen.txt","automation/3-resultaat.txt","automation/4-testen.txt"],agent:["agent/1-doel.txt","agent/2-rol-en-regels.txt","agent/3-resultaat.txt","agent/4-testen.txt"]};
+const COPY='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Kopieer prompt';
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let saved={};
+try{saved=JSON.parse(localStorage.getItem("aa-done")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("aa-done",JSON.stringify(saved))}catch(e){}};
+for(const part of Object.keys(P)){
+  document.getElementById("cards-"+part).innerHTML=P[part].map((p,i)=>{
+    const id=part+"-"+i;
+    const att=p[2]?`<div class="attach">${p[2].split("|").map(f=>`<span class="yes"><svg width="14" height="14"><use href="#i-clip"/></svg>Bijlage: ${esc(f)}</span>`).join("")}</div>`:"";
+    return `<article class="card${saved[id]?" is-done":""}" id="c-${id}"><div class="chrome"><i></i><i></i><i></i><span class="fn">${esc(FN[part][i])}</span><label class="done"><input type="checkbox" id="d-${id}" data-id="${id}"${saved[id]?" checked":""}> Gedaan</label></div><div class="cbody"><div class="chead"><h4>Stap ${i+1} · ${esc(p[0])}</h4><span class="badge">${i===3?"TEST":"STAP "+(i+1)}</span></div><p class="why">${esc(p[1])}</p>${att}<p class="todo">${i===3?"<b>Wat doe je?</b> Voeg eerst de bijlage toe, kopieer dan deze prompt, plak hem in Claude, ChatGPT, Copilot of Gemini en verstuur.":"<b>Wat doe je?</b> Kopieer deze prompt, plak hem in Claude, ChatGPT, Copilot of Gemini en verstuur. Wacht op het antwoord."}</p><pre class="prompt" id="p-${id}">${esc(p[3])}</pre><div class="copy"><button type="button" data-copy="${id}">${COPY}</button></div></div></article>`;
+  }).join("");
+}
+const text=id=>{const [part,i]=id.split("-");return P[part][+i][3]};
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("button[data-copy]");
+  if(!b)return;
+  const id=b.dataset.copy;
+  try{await navigator.clipboard.writeText(text(id));b.innerHTML="Gekopieerd ✓";b.classList.add("ok")}
+  catch(err){const r=document.createRange();r.selectNodeContents(document.getElementById("p-"+id));const s=getSelection();s.removeAllRanges();s.addRange(r);b.innerHTML="Geselecteerd, druk Ctrl/Cmd+C"}
+  setTimeout(()=>{b.innerHTML=COPY;b.classList.remove("ok")},2200);
+});
+document.addEventListener("change",e=>{
+  const c=e.target.closest("input[data-id]");
+  if(!c)return;
+  saved[c.dataset.id]=c.checked;save();
+  document.getElementById("c-"+c.dataset.id).classList.toggle("is-done",c.checked);
+});
+const tabs=["automation","agent"];
+const show=()=>{
+  const h=location.hash.slice(1);
+  const cur=tabs.includes(h)?h:"automation";
+  for(const t of tabs){
+    document.getElementById(t).hidden=t!==cur;
+    for(const el of document.querySelectorAll('.tabs [data-tab="'+t+'"]'))el.setAttribute("aria-selected",t===cur?"true":"false");
+  }
+  if(tabs.includes(h))window.scrollTo({top:0});
+};
+window.addEventListener("hashchange",show);
+show();
+}
+</script>
+</body>
+</html>
