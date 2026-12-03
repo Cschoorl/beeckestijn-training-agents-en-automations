@@ -118,7 +118,13 @@ td.c{text-align:center}
 .why{color:var(--mute);margin:6px 0 14px;font-size:15px}
 .attach{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 14px}
 .prompt{margin:0;padding:16px 18px;background:var(--bg);border:1px solid var(--line);border-radius:8px;white-space:pre-wrap;font:15.5px/1.65 Inter,system-ui,sans-serif;overflow-wrap:anywhere}
-.copy{display:flex;justify-content:flex-end;margin-top:14px}
+.copy{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.copy>button{margin-left:auto}
+.seg{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:12px;background:var(--chrome)}
+.seg button{min-height:36px;padding:0 12px;font-size:14px;border-radius:9px;background:transparent;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+:root[data-tool=copilot] .has-alt .v-chat{display:none}
+:root:not([data-tool=copilot]) .v-alt{display:none}
 button{display:inline-flex;align-items:center;gap:8px;font:500 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--btn);color:var(--btnink);cursor:pointer}
 button:hover{opacity:.88}
 button.ok{background:var(--green);color:#133551}
@@ -214,10 +220,11 @@ main>section>.hero:first-child{margin-bottom:8px}
 
 <h3>De prompts, stap voor stap</h3>
 <div class="box how"><b>Zo werk je</b><ol>
-<li>Open <b>Claude</b>, <b>ChatGPT</b>, <b>Copilot</b> of <b>Gemini</b> en begin een nieuw gesprek.</li>
+<li>Open <b>Claude</b>, <b>ChatGPT</b> of <b>Gemini</b> en begin een nieuw gesprek.</li>
 <li>Klik bij stap 1 op <b>Kopieer prompt</b>, plak hem in het tekstvak (Ctrl+V of Cmd+V) en verstuur.</li>
 <li>Wacht op het antwoord. Ga dan door naar de volgende stap.</li>
 <li>Bij de laatste stap voeg je eerst het bestand toe met het <b>paperclip- of plusje-icoon</b> naast het tekstvak.</li>
+<li>Werk je met <b>Copilot</b>? Kies dan linksonder elke prompt <b>Copilot</b>. Je krijgt dan geen prompt, maar de blokken (nodes) die je in Power Automate neerzet.</li>
 </ol></div>
 <div id="cards-automation"></div>
 <details>
@@ -280,13 +287,21 @@ const tbl=(id,price)=>{document.getElementById(id).innerHTML=`<thead><tr><th>Cod
 const P={
 automation:[
 ["Het doel","Je vertelt de AI eerst wat je gaat bouwen. Nog zonder details.","",
-"We gaan een automation maken die elke vrijdag om 17.00 uur de voorraad controleert en tekorten berekent. Daarna vult hij een bestelbonsjabloon in en zet hij het document klaar, zodat we maandag direct weten wat er besteld moet worden. In de volgende berichten geef ik je de stappen en het gewenste resultaat."],
+"We gaan een automation maken die elke vrijdag om 17.00 uur de voorraad controleert en tekorten berekent. Daarna vult hij een bestelbonsjabloon in en zet hij het document klaar, zodat we maandag direct weten wat er besteld moet worden. In de volgende berichten geef ik je de stappen en het gewenste resultaat.",
+{todo:"<b>Wat doe je?</b> Power Automate werkt niet met een chatvenster maar met blokken (nodes). Ga naar make.powerautomate.com, klik op <b>Maken</b> en kies <b>Geplande cloudstroom</b>. Stel daarna het eerste blok in zoals hieronder.",
+text:"Dit ga je bouwen: een stroom die elke vrijdag om 17.00 uur de voorraad controleert, tekorten berekent en een bestelbon klaarzet in OneDrive. Elke stap is een eigen blok (node). De blokken staan onder elkaar en geven hun resultaat door aan het volgende blok.\n\nNode 1 · Recurrence (Terugkeerpatroon)\nDit is de trigger: het startsein van de stroom.\n- Interval: 1\n- Frequentie: Week\n- Op deze dagen: vrijdag\n- Op deze uren: 17\n- Tijdzone: (UTC+01:00) Amsterdam\n\nGeef de stroom de naam \"Voorraadcontrole vrijdag\"."}],
 ["De stappen","Je legt de vaste stappen vast. Die gaan elke keer precies hetzelfde.","",
-"Je bent onze digitale voorraadbeheerder en voert elke vrijdag om 17.00 uur zelfstandig deze stappen uit:\n\n1. Lees het Excelbestand en controleer of elke regel compleet en geldig is. Een regel met een ontbrekend of ongeldig getal sla je over en noteer je als melding.\n2. Selecteer alleen artikelen waarvan de huidige voorraad lager is dan de minimumvoorraad. Is de voorraad gelijk aan of hoger dan het minimum, dan bestel je niets.\n3. Bereken per artikel de bestelhoeveelheid: gewenste voorraad min huidige voorraad.\n4. Vul het bestelbonsjabloon in en vervang alle placeholders.\n5. Sla het resultaat op en geef een korte terugmelding met het bestand en eventuele meldingen.\n\nLaat de oorspronkelijke bestanden ongewijzigd en plaats nooit een echte bestelling. Zijn er geen tekorten, maak dan geen bestelbon en meld alleen \"Geen bestelling nodig\"."],
+"Je bent onze digitale voorraadbeheerder en voert elke vrijdag om 17.00 uur zelfstandig deze stappen uit:\n\n1. Lees het Excelbestand en controleer of elke regel compleet en geldig is. Een regel met een ontbrekend of ongeldig getal sla je over en noteer je als melding.\n2. Selecteer alleen artikelen waarvan de huidige voorraad lager is dan de minimumvoorraad. Is de voorraad gelijk aan of hoger dan het minimum, dan bestel je niets.\n3. Bereken per artikel de bestelhoeveelheid: gewenste voorraad min huidige voorraad.\n4. Vul het bestelbonsjabloon in en vervang alle placeholders.\n5. Sla het resultaat op en geef een korte terugmelding met het bestand en eventuele meldingen.\n\nLaat de oorspronkelijke bestanden ongewijzigd en plaats nooit een echte bestelling. Zijn er geen tekorten, maak dan geen bestelbon en meld alleen \"Geen bestelling nodig\".",
+{todo:"<b>Wat doe je?</b> Zet eerst het Excelbestand in je OneDrive en maak van de voorraadlijst een tabel (<b>Invoegen &gt; Tabel</b>). Voeg daarna met het plusje onder node 1 deze blokken toe.",
+text:"Node 2 · List rows present in a table (Rijen in een tabel weergeven)\nLeest alle regels uit de voorraadlijst.\n- Locatie: OneDrive for Business\n- Bestand: Oefenbestand_voorraad_v2.xlsx\n- Tabel: de tabel die je net hebt gemaakt\n\nNode 3 · Filter array (Matrix filteren), noem hem \"Meldingen\"\nVangt de regels op die niet compleet zijn.\n- Van: de regels uit node 2\n- Voorwaarde: huidige voorraad, minimumvoorraad of gewenste voorraad is leeg\nDeze regels sla je over. Ze komen straks onder Meldingen op de bestelbon.\n\nNode 4 · Filter array (Matrix filteren), noem hem \"Tekorten\"\nHoudt alleen de artikelen over die besteld moeten worden.\n- Van: de regels uit node 2\n- Voorwaarde: de regel is compleet én de huidige voorraad is lager dan de minimumvoorraad\nIs de voorraad gelijk aan of hoger dan het minimum, dan valt het artikel af.\n\nNode 5 · Select (Selecteren)\nBerekent per artikel de bestelhoeveelheid.\n- Van: de uitvoer van \"Tekorten\"\n- Kolommen: Artikelcode, Artikel en Te bestellen\n- Te bestellen: gewenste voorraad min huidige voorraad\n\nNode 6 · Condition (Voorwaarde)\nControleert of er iets te bestellen valt.\n- Voorwaarde: het aantal regels in \"Tekorten\" is groter dan 0\n- Waar: de stroom gaat verder met de blokken van stap 3\n- Onwaar: de stroom stopt met de melding \"Geen bestelling nodig\"\n\nPower Automate leest alleen. Het Excelbestand blijft ongewijzigd en er wordt nooit een echte bestelling geplaatst."}],
 ["Het resultaat","Je beschrijft precies hoe de ingevulde bestelbon eruit moet zien.","",
-"Vul de placeholders zo in:\n\n- {{datum}}: de controledatum, bijvoorbeeld 6 november 2026\n- {{bestelregels}}: een tabel met de kolommen Artikelcode, Artikel en Te bestellen\n- {{aantal_artikelsoorten}}: het aantal artikelen op de bestelbon\n- {{totaal_aantal}}: het totaal aantal te bestellen eenheden\n- {{meldingen}}: overgeslagen regels met de reden, of \"Geen meldingen\"\n\nSla de bestelbon op als Word-bestand met de naam Bestelbon_JJJJ-MM-DD.docx."],
+"Vul de placeholders zo in:\n\n- {{datum}}: de controledatum, bijvoorbeeld 6 november 2026\n- {{bestelregels}}: een tabel met de kolommen Artikelcode, Artikel en Te bestellen\n- {{aantal_artikelsoorten}}: het aantal artikelen op de bestelbon\n- {{totaal_aantal}}: het totaal aantal te bestellen eenheden\n- {{meldingen}}: overgeslagen regels met de reden, of \"Geen meldingen\"\n\nSla de bestelbon op als Word-bestand met de naam Bestelbon_JJJJ-MM-DD.docx.",
+{todo:"<b>Wat doe je?</b> Zet ook Bestelbon_sjabloon_v2.txt in je OneDrive. Voeg daarna deze blokken toe in de tak <b>Waar</b> van node 6.",
+text:"Node 7 · Create HTML table (HTML-tabel maken)\nMaakt van de bestelregels een nette tabel.\n- Van: de uitvoer van node 5\n- Kolommen: Automatisch\n\nNode 8 · Get file content (Bestandsinhoud ophalen)\nHaalt het lege sjabloon op.\n- Bestand: Bestelbon_sjabloon_v2.txt\n\nNode 9 · Compose (Opstellen)\nVult het sjabloon in. Elke placeholder vervang je door een waarde uit een eerder blok:\n- {{datum}}: de datum van vandaag\n- {{bestelregels}}: de tabel uit node 7\n- {{aantal_artikelsoorten}}: het aantal regels in \"Tekorten\"\n- {{totaal_aantal}}: alle bestelhoeveelheden bij elkaar opgeteld\n- {{meldingen}}: de regels uit \"Meldingen\" met de reden, of \"Geen meldingen\"\n\nNode 10 · Create file (Bestand maken)\nSlaat de ingevulde bestelbon op.\n- Map: een map in je OneDrive, bijvoorbeeld Bestelbonnen\n- Bestandsnaam: Bestelbon_JJJJ-MM-DD\n- Bestandsinhoud: de uitvoer van node 9"}],
 ["Testen","Nu laat je de automation één keer draaien. Stuur deze prompt mét de twee bestanden als bijlage.","Oefenbestand_voorraad_v2.xlsx|Bestelbon_sjabloon_v2.txt",
-"Voer de voorraadcontrole nu één keer uit met het bijgevoegde Excelbestand en bestelbonsjabloon, en zet de bestelbon klaar als Word-bestand."]
+"Voer de voorraadcontrole nu één keer uit met het bijgevoegde Excelbestand en bestelbonsjabloon, en zet de bestelbon klaar als Word-bestand.",
+{todo:"<b>Wat doe je?</b> Controleer of beide bestanden in je OneDrive staan. Klik rechtsboven op <b>Opslaan</b> en daarna op <b>Testen</b>.",att:"In OneDrive",why:"Nu laat je de stroom één keer draaien, met de twee bestanden in je OneDrive.",
+text:"Je hoeft niet tot vrijdag te wachten: met Testen draait de stroom meteen één keer.\n\n1. Klik op Testen en kies Handmatig.\n2. Klik op Stroom uitvoeren.\n3. Kijk per node of er een groen vinkje staat. Klik op een node om te zien wat erin ging en wat eruit kwam.\n4. Staat er een rood kruisje? Open die node, lees de foutmelding en pas de instelling aan.\n5. Open de bestelbon in je OneDrive en controleer hem met de lijst hieronder."}]
 ],
 agent:[
 ["Het doel","Je vertelt wat de agent gaat doen, en dat er een budget is.","",
@@ -307,10 +322,31 @@ const save=()=>{try{localStorage.setItem("aa-done",JSON.stringify(saved))}catch(
 for(const part of Object.keys(P)){
   document.getElementById("cards-"+part).innerHTML=P[part].map((p,i)=>{
     const id=part+"-"+i;
-    const att=p[2]?`<div class="attach">${p[2].split("|").map(f=>`<span class="yes"><svg width="14" height="14"><use href="#i-clip"/></svg>Bijlage: ${esc(f)}</span>`).join("")}</div>`:"";
-    return `<article class="card${saved[id]?" is-done":""}" id="c-${id}"><div class="chrome"><i></i><i></i><i></i><span class="fn">${esc(FN[part][i])}</span><label class="done"><input type="checkbox" id="d-${id}" data-id="${id}"${saved[id]?" checked":""}> Gedaan</label></div><div class="cbody"><div class="chead"><h4>Stap ${i+1} · ${esc(p[0])}</h4><span class="badge">${i===3?"TEST":"STAP "+(i+1)}</span></div><p class="why">${esc(p[1])}</p>${att}<p class="todo">${i===3?"<b>Wat doe je?</b> Voeg eerst de bijlage toe, kopieer dan deze prompt, plak hem in Claude, ChatGPT, Copilot of Gemini en verstuur.":"<b>Wat doe je?</b> Kopieer deze prompt, plak hem in Claude, ChatGPT, Copilot of Gemini en verstuur. Wacht op het antwoord."}</p><pre class="prompt" id="p-${id}">${esc(p[3])}</pre><div class="copy"><button type="button" data-copy="${id}">${COPY}</button></div></div></article>`;
+    const alt=p[4];
+    const chip=(f,l,c)=>`<span class="yes"><svg width="14" height="14"><use href="#i-clip"/></svg>${l}: ${esc(f)}</span>`;
+    const files=p[2]?p[2].split("|"):[];
+    const att=files.length?`<div class="attach v-chat">${files.map(f=>chip(f,"Bijlage")).join("")}</div>`+(alt?`<div class="attach v-alt">${files.map(f=>chip(f,alt.att||"Bijlage")).join("")}</div>`:""):"";
+    const tools=alt?"Claude, ChatGPT of Gemini":"Claude, ChatGPT, Copilot of Gemini";
+    const todo=i===3?`<b>Wat doe je?</b> Voeg eerst de bijlage toe, kopieer dan deze prompt, plak hem in ${tools} en verstuur.`:`<b>Wat doe je?</b> Kopieer deze prompt, plak hem in ${tools} en verstuur. Wacht op het antwoord.`;
+    const seg=alt?`<div class="seg" role="group" aria-label="Kies je AI-tool"><button type="button" data-tool="chat">ChatGPT · Claude · Gemini</button><button type="button" data-tool="copilot">Copilot</button></div>`:"";
+    return `<article class="card${alt?" has-alt":""}${saved[id]?" is-done":""}" id="c-${id}"><div class="chrome"><i></i><i></i><i></i><span class="fn">${esc(FN[part][i])}</span><label class="done"><input type="checkbox" id="d-${id}" data-id="${id}"${saved[id]?" checked":""}> Gedaan</label></div><div class="cbody"><div class="chead"><h4>Stap ${i+1} · ${esc(p[0])}</h4><span class="badge">${i===3?"TEST":"STAP "+(i+1)}</span></div><p class="why${alt&&alt.why?" v-chat":""}">${esc(p[1])}</p>${alt&&alt.why?`<p class="why v-alt">${esc(alt.why)}</p>`:""}${att}<p class="todo v-chat">${todo}</p>${alt?`<p class="todo v-alt">${alt.todo}</p>`:""}<pre class="prompt v-chat" id="p-${id}">${esc(p[3])}</pre>${alt?`<pre class="prompt v-alt">${esc(alt.text)}</pre>`:""}<div class="copy">${seg}<button type="button" class="v-chat" data-copy="${id}">${COPY}</button></div></div></article>`;
   }).join("");
 }
+const setTool=t=>{
+  document.documentElement.dataset.tool=t;
+  for(const b of document.querySelectorAll(".seg button"))b.setAttribute("aria-pressed",b.dataset.tool===t?"true":"false");
+  try{localStorage.setItem("aa-tool",t)}catch(e){}
+};
+let tool="chat";
+try{if(localStorage.getItem("aa-tool")==="copilot")tool="copilot"}catch(e){}
+setTool(tool);
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".seg button");
+  if(!b)return;
+  const y=b.getBoundingClientRect().top;
+  setTool(b.dataset.tool);
+  window.scrollBy(0,b.getBoundingClientRect().top-y);
+});
 const text=id=>{const [part,i]=id.split("-");return P[part][+i][3]};
 document.addEventListener("click",async e=>{
   const b=e.target.closest("button[data-copy]");
